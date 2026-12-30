@@ -1,0 +1,2 @@
+security_account_id    = "<SECURITY_ACCOUNT_ID>"
+log_source_account_ids = ["<MANAGEMENT_ACCOUNT_ID>", "<SECURITY_ACCOUNT_ID>"]

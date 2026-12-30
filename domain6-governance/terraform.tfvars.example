@@ -1,0 +1,6 @@
+member_accounts = [
+  { name = "logging", email = "aws+logging@example.com" },
+  { name = "security", email = "aws+security@example.com" },
+  { name = "dev", email = "aws+dev@example.com" },
+  { name = "prod", email = "aws+prod@example.com" },
+]
