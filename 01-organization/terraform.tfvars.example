@@ -1,0 +1,5 @@
+# Each account needs its own unique email. Plus-addressing lets one mailbox cover them all.
+log_archive_email      = "aws+logarchive@example.com"
+security_tooling_email = "aws+sectooling@example.com"
+prod_email             = "aws+prod@example.com"
+dev_email              = "aws+dev@example.com"

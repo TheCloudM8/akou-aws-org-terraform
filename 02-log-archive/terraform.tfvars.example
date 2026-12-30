@@ -1,0 +1,4 @@
+log_archive_account_id              = "<LOG_ARCHIVE_ACCOUNT_ID>"
+management_account_id               = "<MANAGEMENT_ACCOUNT_ID>"
+organization_id                     = "<ORGANIZATION_ID>"
+security_tooling_analysis_role_arns = ["arn:aws:iam::<SECURITY_TOOLING_ACCOUNT_ID>:role/OrganizationAccountAccessRole"]

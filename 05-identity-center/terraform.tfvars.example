@@ -1,0 +1,3 @@
+prod_account_id             = "<PROD_ACCOUNT_ID>"
+dev_account_id              = "<DEV_ACCOUNT_ID>"
+security_tooling_account_id = "<SECURITY_TOOLING_ACCOUNT_ID>"

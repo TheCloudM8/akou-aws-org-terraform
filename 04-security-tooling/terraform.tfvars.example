@@ -1,0 +1,14 @@
+security_tooling_account_id = "<SECURITY_TOOLING_ACCOUNT_ID>"
+securityhub_ou_policies = {
+  "Dev" = {
+    service_enabled   = true
+    standards         = ["fsbp"]
+    disabled_controls = []
+  }
+
+  "Suspended" = {
+    service_enabled   = false
+    standards         = []
+    disabled_controls = []
+  }
+}

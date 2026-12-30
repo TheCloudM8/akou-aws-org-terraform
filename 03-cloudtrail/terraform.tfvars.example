@@ -1,0 +1,4 @@
+log_archive_bucket       = "<LOG_ARCHIVE_BUCKET>"
+log_archive_bucket_arn   = "arn:aws:s3:::<LOG_ARCHIVE_BUCKET>"
+log_archive_kms_key_arn  = "arn:aws:kms:us-east-1:<LOG_ARCHIVE_ACCOUNT_ID>:key/<KMS_KEY_ID>"
+alarm_notification_email = "security-alerts@example.com"
