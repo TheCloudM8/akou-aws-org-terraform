@@ -19,11 +19,6 @@ variable "management_role_arn" {
   default     = ""
 }
 
-variable "aggregation_regions" {
-  description = "Regions for Security Hub cross-region finding aggregation and Config aggregation, besides the home region."
-  type        = list(string)
-  default     = ["us-east-1", "us-west-2"]
-}
 variable "securityhub_ou_policies" {
   description = <<-EOT
     Per-OU Security Hub policy overrides, keyed by OU name exactly as it

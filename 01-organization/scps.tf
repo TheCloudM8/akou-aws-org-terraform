@@ -68,13 +68,19 @@ resource "aws_organizations_policy" "require_imdsv2" {
         }
       },
       {
+        # ec2:Attribute/HttpTokens is the value being requested. The Null
+        # check limits the deny to calls that actually set HttpTokens, so
+        # other metadata options can still be changed.
         Sid      = "DenyModifyInstanceMetadataToOptional"
         Effect   = "Deny"
         Action   = "ec2:ModifyInstanceMetadataOptions"
-        Resource = "*"
+        Resource = "arn:aws:ec2:*:*:instance/*"
         Condition = {
           StringNotEquals = {
-            "ec2:MetadataHttpTokens" = "required"
+            "ec2:Attribute/HttpTokens" = "required"
+          }
+          Null = {
+            "ec2:Attribute/HttpTokens" = "false"
           }
         }
       }
@@ -129,7 +135,8 @@ resource "aws_organizations_policy" "protect_security_baseline" {
         Effect = "Deny"
         Action = [
           "guardduty:DeleteDetector",
-          "guardduty:DisassociateFromMasterAccount",
+          "guardduty:DisassociateFromAdministratorAccount",
+          "guardduty:DisassociateFromMasterAccount", # older name, still a valid action
           "guardduty:UpdateDetector",
         ]
         Resource = "*"

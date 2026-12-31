@@ -47,6 +47,6 @@ For the landing zone modules (Terraform 1.10 or later), run `terraform init` and
 Before you apply:
 
 - If you already have an organization, import it into `01-organization` first.
-- Terraform cannot fully remove AWS accounts, and the state and log buckets are protected from destroy.
+- The accounts, state bucket and log bucket are protected from `terraform destroy`, and these modules never close an AWS account.
 - `04-security-tooling`: the organization Config rules need a Config recorder in every member account, which these modules do not create.
 - `05-identity-center`: first enable IAM Identity Center, create the `Admins`, `Developers` and `Auditors` groups, and create a `DeveloperBoundary` IAM policy in the Dev account.

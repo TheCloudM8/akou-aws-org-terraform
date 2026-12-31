@@ -8,8 +8,10 @@
 # stops "someone attached an overly broad bucket/key policy" from actually
 # exposing data to a non-org principal.
 #
-# RCPs only apply to resource types that support them (at launch: S3, KMS,
-# SQS, Secrets Manager, STS) — this is not a general replacement for SCPs.
+# RCPs only apply to services that support them. The list has grown well
+# beyond the launch set (S3, KMS, SQS, Secrets Manager, STS) that this policy
+# covers, so check the AWS docs before extending it. RCPs are not a general
+# replacement for SCPs.
 ############################################
 
 resource "aws_organizations_policy" "org_resource_perimeter" {

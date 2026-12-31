@@ -7,7 +7,8 @@
 # actually configures and administers the service day to day. Keeping
 # day-to-day security ops out of the management account is the whole point
 # of delegation, so almost everything below runs against `aws` (Security
-# Tooling), with only the four registration calls running against
+# Tooling). Only the delegated-admin registrations, the Access Analyzer
+# service-linked role and the organization lookups run against
 # `aws.management`.
 ############################################
 

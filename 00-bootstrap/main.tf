@@ -10,9 +10,7 @@
 #
 # State locking: Terraform >= 1.10 supports native S3 locking
 # (`use_lockfile = true` in the backend block), so no separate DynamoDB
-# lock table is required here. If you're on an older Terraform version,
-# add a DynamoDB table + `dynamodb_table` argument to each backend block
-# instead.
+# lock table is required here.
 ############################################
 
 terraform {

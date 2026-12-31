@@ -84,8 +84,9 @@ resource "aws_kms_alias" "log_archive" {
 ############################################
 # Log archive S3 bucket
 #
-# Object Lock can only be enabled at bucket *creation* — it's a one-way
-# door, there is no enabling it later on an existing bucket. GOVERNANCE mode
+# Object Lock is a one-way door: it can be enabled on a new or an existing
+# bucket, but once it is on you can't turn it off or suspend versioning.
+# It is enabled at creation here so every log is covered. GOVERNANCE mode
 # with a short retention is the default here specifically so this lab can
 # be torn down; COMPLIANCE mode is the correct exam answer for true WORM,
 # and it means nobody — not root, not AWS Support — can delete an object
@@ -155,7 +156,7 @@ resource "aws_s3_bucket_policy" "log_archive" {
 
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [
+    Statement = concat([
       {
         Sid       = "DenyInsecureTransport"
         Effect    = "Deny"
@@ -205,8 +206,11 @@ resource "aws_s3_bucket_policy" "log_archive" {
             "aws:SourceArn" = "arn:aws:cloudtrail:${var.region}:${var.management_account_id}:trail/${var.org_trail_name}"
           }
         }
-      },
+      }
+      ], length(var.security_tooling_analysis_role_arns) == 0 ? [] : [
       {
+        # Left out when no roles are given: S3 rejects an empty principal.
+        #
         # Scoped to specific role ARNs, not the account root — granting to
         # `:root` delegates to the *entire* account, meaning that account's
         # own admins could hand read access to anyone. Naming the actual
@@ -225,6 +229,6 @@ resource "aws_s3_bucket_policy" "log_archive" {
           "${aws_s3_bucket.log_archive.arn}/*",
         ]
       }
-    ]
+    ])
   })
 }

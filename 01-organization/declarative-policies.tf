@@ -5,21 +5,19 @@
 # state* directly on the service, and that state is enforced — including
 # against future API surface the policy's author never anticipated.
 #
-# Schema notes (verified against AWS docs, Sept 2026):
+# Schema notes (verified against AWS docs, Dec 2026):
 #   - Every leaf value wraps in {"@@assign": "value"} — same management
 #     policy grammar as tag policies.
 #   - serial_console_access uses "status", not "state".
 #   - vpc_block_public_access nests: internet_gateway_block -> mode.
 #   - Numeric values are strings ("2", not 2).
-#   - snapshot_block_public_access is NOT a supported declarative
-#     attribute. Supported: exception_message, vpc_block_public_access,
-#     serial_console_access, image_block_public_access,
-#     allowed_images_settings, instance_metadata_defaults.
+#   - snapshot_block_public_access is supported. "block_new_sharing" stops
+#     new public sharing; snapshots that are already public stay public.
 ############################################
 
 resource "aws_organizations_policy" "ec2_baseline" {
   name        = "ec2-declarative-baseline"
-  description = "Desired-state EC2 configuration: no public AMI sharing, IMDSv2 by default, VPC public ingress blocked."
+  description = "Desired-state EC2 configuration: no new public AMI or snapshot sharing, IMDSv2 by default, VPC public ingress blocked."
   type        = "DECLARATIVE_POLICY_EC2"
 
   content = jsonencode({

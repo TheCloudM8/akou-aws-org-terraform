@@ -41,7 +41,7 @@ variable "security_tooling_analysis_role_arns" {
   default     = []
 }
 variable "org_trail_name" {
-  description = "Name of the organization trail created in 03-org-trail. Used to scope CloudTrail's bucket and key grants to that exact trail."
+  description = "Name of the organization trail created in 03-cloudtrail. Used to scope CloudTrail's bucket and key grants to that exact trail."
   type        = string
   default     = "org-trail"
 }

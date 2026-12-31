@@ -1,10 +1,10 @@
 ############################################
 # 01-organization
 #
-# Run as the AWS Organizations *management* account. This is the only phase
-# that ever runs there — everything after this (log archive, cloudtrail,
-# security tooling, identity center) either assumes a role into a member
-# account or runs as the delegated admin.
+# Run as the AWS Organizations *management* account. 03-cloudtrail and
+# 05-identity-center also run there. 02-log-archive and 04-security-tooling
+# assume a role into their member accounts, and 04 also makes its
+# delegated-admin registration calls in the management account.
 ############################################
 
 terraform {

@@ -68,6 +68,10 @@ resource "aws_config_configuration_aggregator" "org" {
 # Detective only, by themselves — pair with SSM Automation documents or
 # Lambda remediation via Config remediation configurations to make these
 # corrective instead of just detective.
+#
+# Prerequisite: these rules need a running Config recorder in every member
+# account, and nothing in this repo creates one. Without it, each account
+# reports NoAvailableConfigurationRecorder and the apply times out.
 
 resource "aws_config_organization_managed_rule" "cloudtrail_enabled" {
   name            = "org-cloudtrail-enabled"

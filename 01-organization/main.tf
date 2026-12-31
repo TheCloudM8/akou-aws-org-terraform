@@ -79,10 +79,11 @@ resource "aws_organizations_organizational_unit" "dev_ou" {
 
 # --- Accounts ----------------------------------------------------------
 #
-# close_on_deletion = false is deliberate: Terraform cannot close an AWS
-# account by destroying this resource (accounts are effectively permanent).
-# AWS also caps closures at 10% of your accounts per rolling 30 days, and a
-# closed account's email is unusable for 90 days — plan teardown around
+# close_on_deletion = false is deliberate: destroying one of these resources
+# must never close a real AWS account. AWS limits closures in a rolling
+# 30-day period to 250 member accounts or 20% of them, whichever is higher,
+# up to 1,000. The email registered at closure can't be reused for another
+# account, so change it first if you need it again. Plan teardown around
 # moving accounts to the Suspended OU, not closing them.
 
 resource "aws_organizations_account" "log_archive" {

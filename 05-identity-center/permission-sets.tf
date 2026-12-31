@@ -30,11 +30,11 @@ resource "aws_ssoadmin_managed_policy_attachment" "administrator" {
 }
 
 ############################################
-# Developer — scoped by a permissions boundary so a developer creating
-# roles for their applications can't grant those roles more than the
-# boundary allows. This is the anti-privilege-escalation control: without
-# it, "let developers create roles" quietly becomes "let developers create
-# admin roles."
+# Developer — PowerUserAccess, capped by a permissions boundary. The
+# boundary limits what this role itself can do. It does not carry over to
+# roles a developer creates: PowerUserAccess doesn't allow creating IAM roles,
+# and if you add that, also require the boundary on every new role with an
+# iam:PermissionsBoundary condition.
 ############################################
 
 resource "aws_ssoadmin_permission_set" "developer" {
@@ -69,6 +69,10 @@ resource "aws_ssoadmin_permissions_boundary_attachment" "developer" {
 # the tag policy from 01-organization actually standardizing the
 # "Environment" and "Owner" keys used here — ABAC is only as strong as the
 # tag hygiene backing it.
+#
+# This has to be a Deny. PowerUserAccess already allows these actions on every
+# instance, so a tag-scoped Allow would restrict nothing. Instances with no
+# Owner tag are denied too.
 resource "aws_ssoadmin_permission_set_inline_policy" "developer_abac" {
   instance_arn       = local.instance_arn
   permission_set_arn = aws_ssoadmin_permission_set.developer.arn
@@ -77,8 +81,8 @@ resource "aws_ssoadmin_permission_set_inline_policy" "developer_abac" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "TagScopedResourceAccess"
-        Effect = "Allow"
+        Sid    = "DenyInstancePowerActionsUnlessOwner"
+        Effect = "Deny"
         Action = [
           "ec2:StartInstances",
           "ec2:StopInstances",
@@ -86,7 +90,7 @@ resource "aws_ssoadmin_permission_set_inline_policy" "developer_abac" {
         ]
         Resource = "*"
         Condition = {
-          StringEquals = {
+          StringNotEquals = {
             "aws:ResourceTag/Owner" = "$${aws:PrincipalTag/Owner}"
           }
         }
@@ -118,9 +122,7 @@ resource "aws_ssoadmin_managed_policy_attachment" "auditor" {
 # The inline policy above keys off aws:PrincipalTag/Owner. That tag only
 # exists if Identity Center is told to pass it as a session tag - enabling
 # ABAC is a separate step from writing the condition. Without this resource
-# the tag is absent, StringEquals never matches, and the statement grants
-# nothing while looking correct. It fails closed, which is safe, but it is
-# a control that does not control anything.
+# there is no Owner value to compare an instance's tag against.
 #
 # ${path:userName} maps the Identity Center user name into the session tag,
 # so a user named "alice" carries Owner=alice. Escaped as $${ so
