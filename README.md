@@ -3,7 +3,7 @@
 Terraform for a multi-account AWS Organization.
 
 - `domain6-governance`: creates the logging, security, dev and prod accounts, and attaches the `DenyCriticalActions` SCP to the organization root.
-- `domain1-centralized-security`: IAM Identity Center admin access, GuardDuty and Security Hub delegation, and Security Lake.
+- `domain1-centralized-security`: IAM Identity Center admin access, GuardDuty and Security Hub CSPM delegation, and Security Lake.
 
 ### Landing zone modules
 
@@ -15,7 +15,7 @@ Six root modules, applied in order:
 | `01-organization` | Management account | Organization, OUs, accounts, SCPs, RCPs, tag and declarative policies |
 | `02-log-archive` | Log Archive account | KMS key and S3 bucket with Object Lock for logs |
 | `03-cloudtrail` | Management account | Organization trail, CloudWatch metric filters and alarms |
-| `04-security-tooling` | Security Tooling account | GuardDuty, Security Hub, Config aggregation and rules, Access Analyzer |
+| `04-security-tooling` | Security Tooling account | GuardDuty, Security Hub CSPM, Config aggregation and rules, IAM Access Analyzer |
 | `05-identity-center` | Management account | Permission sets, account assignments, ABAC |
 
 `01-organization` creates a new organization and its own accounts, while `domain6-governance` works in an existing one. Use one or the other, not both. `01-organization` does not include the `DenyCriticalActions` SCP.
@@ -48,5 +48,6 @@ Before you apply:
 
 - If you already have an organization, import it into `01-organization` first.
 - The accounts, state bucket and log bucket are protected from `terraform destroy`, and these modules never close an AWS account.
+- `02-log-archive` and `03-cloudtrail`: keep `org_trail_name` the same in both (default `org-trail`). The log bucket and KMS key only accept CloudTrail writes whose `aws:SourceArn` is that trail.
 - `04-security-tooling`: the organization Config rules need a Config recorder in every member account, which these modules do not create.
 - `05-identity-center`: first enable IAM Identity Center, create the `Admins`, `Developers` and `Auditors` groups, and create a `DeveloperBoundary` IAM policy in the Dev account.

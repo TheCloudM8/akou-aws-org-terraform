@@ -26,7 +26,7 @@ resource "aws_iam_role" "cloudtrail_to_cloudwatch" {
         Action    = "sts:AssumeRole"
         Condition = {
           StringEquals = {
-            "aws:SourceArn" = "arn:aws:cloudtrail:${var.region}:${data.aws_caller_identity.current.account_id}:trail/org-trail"
+            "aws:SourceArn" = "arn:aws:cloudtrail:${var.region}:${data.aws_caller_identity.current.account_id}:trail/${var.org_trail_name}"
           }
         }
       }
@@ -64,7 +64,9 @@ resource "aws_iam_role_policy" "cloudtrail_to_cloudwatch" {
 ############################################
 
 resource "aws_cloudtrail" "org" {
-  name = "org-trail"
+  # Must match org_trail_name in 02-log-archive: the bucket and key policies
+  # there only allow CloudTrail writes with aws:SourceArn for this trail.
+  name = var.org_trail_name
 
   s3_bucket_name = var.log_archive_bucket
   kms_key_id     = var.log_archive_kms_key_arn

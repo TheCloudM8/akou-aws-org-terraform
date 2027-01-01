@@ -1,8 +1,8 @@
 ############################################
-# Security Hub — enabled in the delegated admin account, with cross-region
+# Security Hub CSPM — enabled in the delegated admin account, with cross-region
 # aggregation so findings from every enabled region roll up to one place.
 #
-# Security Hub standards are backed by Config rules. If Config isn't
+# Security Hub CSPM standards are backed by Config rules. If Config isn't
 # recording a resource, the corresponding control shows NO_DATA — not
 # "passing." That's a common trap: NO_DATA is an absence of evidence, not
 # evidence of compliance.

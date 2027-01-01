@@ -28,3 +28,9 @@ variable "log_retention_days" {
   type        = number
   default     = 90
 }
+
+variable "org_trail_name" {
+  description = "Name of the organization trail. Must match org_trail_name in 02-log-archive, which scopes the bucket and KMS key grants to this trail with aws:SourceArn."
+  type        = string
+  default     = "org-trail"
+}
